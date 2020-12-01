@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+	<!-- Constants -->
+	<xacro:property name="PI" value="3.1415926535897931"/>
+	
+	<!-- Scaling -->
+	<xacro:property name="scale_XYZ" value="0.01"/>
+
+	<!-- Chassis properties -->
+	<xacro:property name="chassisMass" value="0.5"/>
+
+	<xacro:property name="chassis_inertia_X" value="0"/>
+	<xacro:property name="chassis_inertia_Y" value="0"/>
+	<xacro:property name="chassis_inertia_Z" value="-20.0"/>
+
+	<xacro:property name="chassisHeight" value="55.0"/>
+	<xacro:property name="chassisLength" value="70.0"/>
+	<xacro:property name="chassisWidth" value="53.6"/>
+
+	<!-- Wheels-->
+	<xacro:property name="wheelRadius" value="12.0"/>
+	<xacro:property name="wheelLength" value="0.01"/>
+
+	<!-- Track position-->
+	<xacro:property name="track_X" value="14.0649"/>
+	<xacro:property name="track_Y" value="-39.728"/>
+	<xacro:property name="wheels_Y" value="-27.1281"/>
+	<xacro:property name="track_Z" value="6.73344"/>
+
+</robot>

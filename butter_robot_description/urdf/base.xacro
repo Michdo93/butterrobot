@@ -1,0 +1,194 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="base" params="">
+
+    <!-- Used for fixing robot to Gazebo 'chassis' -->
+	<link name="base_link" />
+
+	<joint name="base_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="chassis"/>
+	</joint>
+
+
+	<link name='chassis'>
+
+		<collision>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/base.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</collision>
+
+		<visual>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/base.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</visual>
+
+		<inertial>
+			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
+					rpy="0 0 0"/>
+			<mass value="${chassisMass}"/>
+			<box_inertia
+				m="${chassisMass}"
+				x="${chassisWidth*scale_XYZ}"
+				y="${chassisLength*scale_XYZ}"
+				z="${chassisHeight*scale_XYZ}"/>
+		</inertial>
+
+	</link>
+
+
+	<link name='track_left'>
+
+		<visual>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/track.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</visual>
+	</link>
+
+	<joint name="track_left_joint" type="fixed">
+		<origin rpy="0 0 0" xyz="${track_X*scale_XYZ} ${track_Y*scale_XYZ} ${track_Z*scale_XYZ}"/>
+		<parent link="chassis"/>
+		<child link="track_left"/>
+	</joint>
+
+	<link name='track_right'>
+
+		<visual>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/track.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</visual>
+	</link>
+
+	<joint name="track_right_joint" type="fixed">
+		<origin rpy="0 0 3.14" xyz="${track_X*scale_XYZ} ${track_Y*scale_XYZ*-1} ${track_Z*scale_XYZ}"/>
+		<parent link="chassis"/>
+		<child link="track_right"/>
+	</joint>
+
+	<link name='v_wheels_left'>
+
+		<visual>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/wheel.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</visual>
+	</link>
+
+	<joint name="v_wheels_left_joint" type="fixed">
+		<origin rpy="0 0 0" xyz="${track_X*scale_XYZ} ${wheels_Y*scale_XYZ} ${track_Z*scale_XYZ}"/>
+		<parent link="chassis"/>
+		<child link="v_wheels_left"/>
+	</joint>
+
+	<link name='v_wheels_right'>
+
+		<visual>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/wheel.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</visual>
+	</link>
+
+	<joint name="v_wheels_right_joint" type="fixed">
+		<origin rpy="0 0 3.1416" xyz="${track_X*scale_XYZ} ${wheels_Y*scale_XYZ*-1} ${track_Z*scale_XYZ}"/>
+		<parent link="chassis"/>
+		<child link="v_wheels_right"/>
+	</joint>
+
+	<!--Wheels-->
+	<link name="left_wheel">
+		<inertial>
+			<mass value="0.2"/>
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<cylinder_inertia m="0.2" r="${wheelRadius*scale_XYZ}" h="${wheelLength*scale_XYZ}" />
+		</inertial>
+		<collision name="link_right_wheel_collision">
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<geometry>
+			<cylinder length="${wheelLength*scale_XYZ}" radius="${wheelRadius*scale_XYZ}"/>
+			</geometry>
+		</collision>
+	</link>
+
+
+	<joint name="left_wheel_joint" type="continuous">
+        <origin rpy="0 0 0" xyz="0 ${chassisWidth*0.5*scale_XYZ} 0"/>
+        <child link="left_wheel"/>
+        <parent link="chassis"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <limit effort="10000" velocity="1000"/>
+        <joint_properties damping="1.0" friction="1.0"/>
+      </joint>
+
+	  <link name="right_wheel">
+		<inertial>
+			<mass value="0.2"/>
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<cylinder_inertia m="0.2" r="${wheelRadius*scale_XYZ}" h="${wheelLength*scale_XYZ}" />
+		</inertial>
+		<collision name="link_right_wheel_collision">
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<geometry>
+			<cylinder length="${wheelLength*scale_XYZ}" radius="${wheelRadius*scale_XYZ}"/>
+			</geometry>
+		</collision>
+	</link>
+
+
+	<joint name="right_wheel_joint" type="continuous">
+        <origin rpy="0 0 0" xyz="0 ${chassisWidth*-0.5*scale_XYZ} 0"/>
+        <child link="right_wheel"/>
+        <parent link="chassis"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <limit effort="10000" velocity="1000"/>
+        <joint_properties damping="1.0" friction="1.0"/>
+      </joint>
+
+
+	  <link name="caster_wheel">
+		<inertial>
+			<mass value="0.2"/>
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<sphere_inertia m="0.2" r="${wheelRadius*scale_XYZ}"/>
+		</inertial>
+		<collision name="link_right_wheel_collision">
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<geometry>
+			<sphere radius="${wheelRadius*scale_XYZ}"/>
+			</geometry>
+		</collision>
+	</link>
+
+
+	<joint name="caster_wheel_joint" type="continuous">
+        <origin rpy="0 0 0" xyz="${chassisWidth*0.5*scale_XYZ} 0 0"/>
+        <child link="caster_wheel"/>
+        <parent link="chassis"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <limit effort="10000" velocity="1000"/>
+        <joint_properties damping="1.0" friction="1.0"/>
+      </joint>
+
+
+  </xacro:macro>
+
+ 
+
+</robot>
