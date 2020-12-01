@@ -28,4 +28,30 @@
 	<xacro:property name="wheels_Y" value="-27.1281"/>
 	<xacro:property name="track_Z" value="6.73344"/>
 
+
+	<!-- lower head position-->
+	<xacro:property name="lower_X" value="0"/>
+	<xacro:property name="lower_Y" value="0"/>
+	<xacro:property name="lower_Z" value="47.4012"/>
+
+	<!-- head position-->
+	<xacro:property name="head_X" value="0"/>
+	<xacro:property name="head_Y" value="0"/>
+	<xacro:property name="head_Z" value="56.474"/>
+
+	<!-- arm position-->
+	<xacro:property name="armMass" value="0.05"/>
+	<xacro:property name="arm_upper_X" value="-4.04124"/>
+	<xacro:property name="arm_upper_Y" value="38.7351"/>
+	<xacro:property name="arm_upper_Z" value="27.3415"/>
+
+	<xacro:property name="arm_lower_X" value="0.0"/>
+	<xacro:property name="arm_lower_Y" value="8.9473"/>
+	<xacro:property name="arm_lower_Z" value="-40.6274"/>
+
+	<xacro:property name="handMass" value="0.001"/>
+	<xacro:property name="hand_X" value="0.0"/>
+	<xacro:property name="hand_Y" value="-37.2571"/>
+	<xacro:property name="hand_Z" value="0.0"/>
+
 </robot>

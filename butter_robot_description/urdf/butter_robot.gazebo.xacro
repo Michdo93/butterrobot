@@ -18,7 +18,7 @@
         <mu2>0.3</mu2>
     </gazebo>
 
-    
+    <!--
     <gazebo>
         <plugin filename="libgazebo_ros_diff_drive.so" name="differential_drive_controller">
         <legacyMode>false</legacyMode>
@@ -49,6 +49,6 @@
         <gaussianNoise>0</gaussianNoise>
         </plugin>
     </gazebo>
-
+-->
 
 </robot>

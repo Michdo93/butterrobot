@@ -9,14 +9,15 @@
 	<xacro:include filename="$(find butter_robot_description)/urdf/butter_robot.gazebo.xacro" />
     <!-- Base -->
 	<xacro:include filename="$(find butter_robot_description)/urdf/base.xacro" />
-	<!-- Chasis 
 	<xacro:include filename="$(find butter_robot_description)/urdf/body.xacro" />
+	<!-- Chasis 
+	
 	<xacro:include filename="$(find butter_robot_description)/urdf/sensors.xacro" />
 	
 	-->
     <base/>
 
-
+	<body/>
 
 
 </robot>
