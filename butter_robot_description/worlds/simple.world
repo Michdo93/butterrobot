@@ -2,7 +2,7 @@
   <world name="default">
 
     <!-- Martian Gravity-->
-    <gravity>0 0 -3.711</gravity>
+    <gravity>0 0 -9.8</gravity>
 
     <include>
       <uri>model://sun</uri>

@@ -10,14 +10,16 @@
     <!-- Base -->
 	<xacro:include filename="$(find butter_robot_description)/urdf/base.xacro" />
 	<xacro:include filename="$(find butter_robot_description)/urdf/body.xacro" />
-	<!-- Chasis 
+	<!-- Sensors -->
 	
 	<xacro:include filename="$(find butter_robot_description)/urdf/sensors.xacro" />
 	
-	-->
+
     <base/>
 
 	<body/>
+
+	<camera/>
 
 
 </robot>

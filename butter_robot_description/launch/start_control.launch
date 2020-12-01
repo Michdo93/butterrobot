@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+	
+    <!-- Control-->
+
+    <rosparam file="$(find butter_robot_description)/config/control.yaml"
+            command="load"/>
+
+    <node name="robot_state_publisher_butter_robot" pkg="robot_state_publisher" type="robot_state_publisher"
+    respawn="false" output="screen">
+        <param name="publish_frequency" type="double" value="5.0" />
+        
+        <remap from="/joint_states" to="/butter_robot/joint_states" />
+    </node>
+
+
+    <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+            output="screen" args="--namespace=/butter_robot
+                                joint_state_controller
+                                lower_head_joint_controller
+                                arm_upper_left_joint_controller
+                                arm_upper_right_joint_controller
+                                arm_lower_left_joint_controller
+                                arm_lower_right_joint_controller
+                                hand_left_joint_controller
+                                hand_right_joint_controller
+                                --shutdown-timeout 3">
+    </node>
+
+
+
+</launch>

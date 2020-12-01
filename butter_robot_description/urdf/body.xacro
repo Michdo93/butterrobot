@@ -24,9 +24,9 @@
 		<inertial>
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
-			<mass value="${chassisMass}"/>
+			<mass value="${headMass}"/>
 			<box_inertia
-				m="${chassisMass}"
+				m="${headMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
 				z="${chassisHeight*scale_XYZ}"/>
@@ -34,10 +34,13 @@
 
 	</link>
 
-    <joint name="lower_head_joint" type="fixed">
+    <joint name="lower_head_joint" type="revolute">
 		<origin rpy="0 0 0" xyz="${lower_X*scale_XYZ} ${lower_Y*scale_XYZ*-1} ${lower_Z*scale_XYZ}"/>
 		<parent link="chassis"/>
 		<child link="lower_head"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <joint_properties damping="1.0" friction="1000.0"/>
+        <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="10000.0" velocity="0.1"/>
 	</joint>
 
     <link name='head'>
@@ -61,9 +64,9 @@
 		<inertial>
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
-			<mass value="${chassisMass}"/>
+			<mass value="${headMass}"/>
 			<box_inertia
-				m="${chassisMass}"
+				m="${headMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
 				z="${chassisHeight*scale_XYZ}"/>
@@ -110,13 +113,13 @@
 
 	</link>
 
-    <joint name="arm_upper_left_joint" type="continuous">
+    <joint name="arm_upper_left_joint" type="revolute">
 		<origin rpy="0 0 3.1416" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ} ${arm_upper_Z*scale_XYZ}"/>
 		<parent link="head"/>
 		<child link="arm_upper_left"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <limit effort="10000" velocity="1000"/>
-        <joint_properties damping="1.0" friction="1.0"/>
+        <joint_properties damping="0.0" friction="1.0"/>
+        <limit lower="${-arm_upper_limit}" upper="${arm_upper_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
     <link name='arm_upper_right'>
@@ -150,13 +153,13 @@
 
 	</link>
 
-    <joint name="arm_upper_right_joint" type="continuous">
+    <joint name="arm_upper_right_joint" type="revolute">
 		<origin rpy="0 0 0" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ*-1} ${arm_upper_Z*scale_XYZ}"/>
 		<parent link="head"/>
 		<child link="arm_upper_right"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <limit effort="10000" velocity="1000"/>
-        <joint_properties damping="1.0" friction="1.0"/>
+        <joint_properties damping="0.0" friction="1.0"/>
+        <limit lower="${-arm_upper_limit}" upper="${arm_upper_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
     <link name='arm_lower_right'>
@@ -190,13 +193,13 @@
 
 	</link>
 
-    <joint name="arm_lower_right_joint" type="continuous">
-		<origin rpy="1.52 0 0" xyz="${arm_lower_X*scale_XYZ} ${arm_lower_Y*scale_XYZ} ${arm_lower_Z*scale_XYZ}"/>
+    <joint name="arm_lower_right_joint" type="revolute">
+		<origin rpy="0 0 0" xyz="${arm_lower_X*scale_XYZ} ${arm_lower_Y*scale_XYZ} ${arm_lower_Z*scale_XYZ}"/>
 		<parent link="arm_upper_right"/>
 		<child link="arm_lower_right"/>
-        <axis rpy="0 0 0" xyz="0 0 1"/>
-        <limit effort="10000" velocity="1000"/>
-        <joint_properties damping="1.0" friction="1.0"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <joint_properties damping="0.0" friction="1.0"/>
+        <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
 
@@ -232,12 +235,12 @@
 	</link>
 
     <joint name="arm_lower_left_joint" type="continuous">
-		<origin rpy="1.52 0 0" xyz="${arm_lower_X*scale_XYZ} ${arm_lower_Y*scale_XYZ} ${arm_lower_Z*scale_XYZ}"/>
+		<origin rpy="0 0 0" xyz="${arm_lower_X*scale_XYZ} ${arm_lower_Y*scale_XYZ} ${arm_lower_Z*scale_XYZ}"/>
 		<parent link="arm_upper_left"/>
 		<child link="arm_lower_left"/>
-        <axis rpy="0 0 0" xyz="0 0 1"/>
-        <limit effort="10000" velocity="1000"/>
-        <joint_properties damping="1.0" friction="1.0"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <joint_properties damping="0.0" friction="1.0"/>
+        <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
 
@@ -272,13 +275,13 @@
 
 	</link>
 
-    <joint name="hand_left_joint" type="continuous">
-		<origin rpy="1.52 0 0" xyz="${hand_X*scale_XYZ} ${hand_Y*scale_XYZ} ${hand_Z*scale_XYZ}"/>
+    <joint name="hand_left_joint" type="revolute">
+		<origin rpy="0 0 3.14" xyz="${hand_X*scale_XYZ} ${3.2*hand_Y*scale_XYZ} ${hand_Z*scale_XYZ}"/>
 		<parent link="arm_lower_left"/>
 		<child link="hand_left"/>
-        <axis rpy="0 0 0" xyz="0 0 1"/>
-        <limit effort="10000" velocity="1000"/>
-        <joint_properties damping="1.0" friction="1.0"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <joint_properties damping="0" friction="1.0"/>
+        <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
 
@@ -313,15 +316,94 @@
 
 	</link>
 
-    <joint name="hand_right_joint" type="continuous">
-		<origin rpy="1.52 0 0" xyz="${hand_X*scale_XYZ} ${hand_Y*scale_XYZ} ${hand_Z*scale_XYZ}"/>
+    <joint name="hand_right_joint" type="revolute">
+		<origin rpy="0 0 3.14" xyz="${hand_X*scale_XYZ} ${3.2*hand_Y*scale_XYZ} ${hand_Z*scale_XYZ}"/>
 		<parent link="arm_lower_right"/>
 		<child link="hand_right"/>
-        <axis rpy="0 0 0" xyz="0 0 1"/>
-        <limit effort="10000" velocity="1000"/>
-        <joint_properties damping="1.0" friction="1.0"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <joint_properties damping="0.0" friction="1.0"/>
+        <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
+
+    <!-- Transmissions-->
+    <transmission name="lower_head_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="lower_head_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="lower_head_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+
+    <transmission name="arm_upper_left_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="arm_upper_left_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="arm_upper_left_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <transmission name="arm_upper_right_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="arm_upper_right_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="arm_upper_right_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <transmission name="arm_lower_left_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="arm_lower_left_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="arm_lower_left_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <transmission name="arm_lower_right_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="arm_lower_right_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="arm_lower_right_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <transmission name="hand_right_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="hand_right_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="hand_right_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <transmission name="hand_left_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="hand_left_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="hand_left_jointMotor">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
 
   </xacro:macro>
 

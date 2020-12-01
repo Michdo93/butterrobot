@@ -1,0 +1,58 @@
+# .yaml config file
+#
+# The PID gains and controller settings must be saved in a yaml file that gets loaded
+# to the param server via the roslaunch file (curiosity_mars_rover_control.launch).
+
+butter_robot:
+    # Publish all joint states -----------------------------------
+    # Creates the /joint_states topic necessary in ROS
+    joint_state_controller:
+      type: joint_state_controller/JointStateController
+      publish_rate: 50  
+  
+    # Arm Position Controllers ---------------------------------------
+    lower_head_joint_controller:
+        type: effort_controllers/JointPositionController
+        joint: lower_head_joint
+        pid: {p: 1.0, i: 0.0, d: 0.0}
+          
+
+    arm_upper_left_joint_controller:
+      type: effort_controllers/JointPositionController
+      joint: arm_upper_left_joint
+      pid: {p: 1.0, i: 0.0, d: 0.0}
+    
+    arm_upper_right_joint_controller:
+        type: effort_controllers/JointPositionController
+        joint: arm_upper_right_joint
+        pid: {p: 1.0, i: 0.0, d: 0.0}
+
+    arm_lower_left_joint_controller:
+        type: effort_controllers/JointPositionController
+        joint: arm_lower_left_joint
+        pid: {p: 1.0, i: 0.0, d: 0.0}
+    
+    arm_lower_right_joint_controller:
+        type: effort_controllers/JointPositionController
+        joint: arm_lower_right_joint
+        pid: {p: 1.0, i: 0.0, d: 0.0}
+
+    hand_left_joint_controller:
+        type: effort_controllers/JointPositionController
+        joint: hand_left_joint
+        pid: {p: 1.0, i: 0.0, d: 0.0}
+
+    hand_right_joint_controller:
+        type: effort_controllers/JointPositionController
+        joint: hand_right_joint
+        pid: {p: 1.0, i: 0.0, d: 0.0}
+
+        
+        
+
+        
+        
+  
+  
+  
+  

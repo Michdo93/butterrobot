@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="camera" params="">
+
+    <link name='camera_link'>
+
+		<collision>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/camera.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</collision>
+
+		<visual>
+			<origin xyz="0 0 0"
+					rpy="0 0 0"/>
+			<geometry>
+				<mesh filename="package://butter_robot_description/meshes/camera.dae" scale="${scale_XYZ} ${scale_XYZ} ${scale_XYZ}"/>
+			</geometry>
+		</visual>
+
+		<inertial>
+			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
+					rpy="0 0 0"/>
+			<mass value="${handMass}"/>
+			<box_inertia
+				m="${handMass}"
+				x="${chassisWidth*scale_XYZ}"
+				y="${chassisLength*scale_XYZ}"
+				z="${chassisHeight*scale_XYZ}"/>
+		</inertial>
+
+	</link>
+
+    <joint name="camera_link_joint" type="fixed">
+		<origin rpy="0 ${camera_YAW} 0" xyz="${camera_X*scale_XYZ} ${3.2*camera_Y*scale_XYZ} ${camera_Z*scale_XYZ}"/>
+		<parent link="head"/>
+		<child link="camera_link"/>
+	</joint>
+
+
+    <link name="camera_link_frame">
+        <!-- Inertial for gazebo to take it into account, Put 1gr weight -->
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.001" />
+            <inertia ixx="9.1875e-09" ixy="0.0" ixz="0.0" iyy="9.1875e-09" iyz="0.0" izz="1.378125e-08"/>
+        </inertial>
+        <visual>
+            <origin rpy="0.0 0 0" xyz="0 0 0"/>
+            <geometry>
+                <box size="0.10 0.05 0.05"/>
+            </geometry>
+            <material name="green"/>
+        </visual>
+    </link>
+
+    <gazebo reference="camera_link_frame">
+        <material>Gazebo/Green</material>
+    </gazebo>
+
+    <joint name="camera_frame_joint" type="fixed">
+        <origin xyz="0 0 ${camera_frame_Z*scale_XYZ*2.0}" rpy="0 -1.52 0" />
+        <parent link="camera_link" />
+        <child link="camera_link_frame" />
+        <axis xyz="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+ 
+
+</robot>
