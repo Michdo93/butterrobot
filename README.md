@@ -1,29 +1,9 @@
 # README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Data about butter robot simulation for gazebo
 
 ### What is this repository for? ###
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+3D model created by: https://www.thingiverse.com/jimbone/designs
 
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+Butter Robot Created by AdultSwim: https://en.wikipedia.org/wiki/Rick_and_Morty#:~:text=In%20May%202012%2C%20Adult%20Swim,network's%20first%20primetime%20original%20shows.
