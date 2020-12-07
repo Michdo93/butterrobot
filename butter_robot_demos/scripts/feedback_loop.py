@@ -70,13 +70,15 @@ k_beta = -0.15
 velocity = VelocityController('/cmd_vel')
 odometry = OdometryReader('/odom')
 
+# waypoints = [(1,-1,-90),(2,-2,0),(3,-2,0),(4,-1,90),(3.5,-0.5,180),
+#              (3,0,90),(3,1,90),(2,1,-90),(1,0,180),(0,0,180)]
 waypoints = [(1,-1,-90),(2,-2,0),(3,-2,0),(4,-1,90),(3.5,-0.5,180),
-             (3,0,90),(3,1,90),(2,1,-90),(1,0,180),(0,0,180)]
+             (3,0,90),(3,1,90)]
 
 for xg, yg, thetag in waypoints:
     go_to(xg, yg, thetag, constant_vel=0.3)
     
 velocity.move(0,0)
-odometry.unregister()
-error = math.hypot(odometry.pose['x'], odometry.pose['y'])
-print('Final positioning error is %.2fm' % error)
+# odometry.unregister()
+# error = math.hypot(odometry.pose['x'], odometry.pose['y'])
+# print('Final positioning error is %.2fm' % error)
