@@ -47,4 +47,4 @@ controller_list:
     default: True
     type: FollowJointTrajectory
     joints:
-      lower_head_joint
+      - lower_head_joint
