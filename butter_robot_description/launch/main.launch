@@ -2,6 +2,8 @@
 <launch>
 	<include file="$(find butter_robot_description)/launch/start_world.launch"/>
 	<include file="$(find butter_robot_description)/launch/put_robot_in_world.launch"/>
-    <include file="$(find butter_robot_description)/launch/start_control.launch"/>
+    <include file="$(find butter_robot_description)/launch/start_trajectory_controller.launch"/>
     <include file="$(find butter_robot_description)/launch/start_rviz.launch"/>
+    <include file="$(find butter_robot_description)/launch/start_trajectory_controller_gui.launch"/>
+    
 </launch>

@@ -1,0 +1,55 @@
+
+joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 50
+  
+# Arm Position Controllers ---------------------------------------
+lower_head:
+    type: position_controllers/JointTrajectoryController
+    joints:
+        - lower_head_joint
+
+    constraints:
+        goal_time: 0.6
+        stopped_velocity_tolerance: 0.05
+        id_1: {trajectory: 0.1, goal: 0.1}
+
+    stop_trajectory_duration: 0.5
+    state_publish_rate:  25
+    action_monitor_rate: 10
+
+left_arm:
+    type: position_controllers/JointTrajectoryController
+    joints:
+        - arm_upper_left_joint
+        - arm_lower_left_joint
+        - hand_left_joint
+
+    constraints:
+        goal_time: 0.6
+        stopped_velocity_tolerance: 0.05
+        id_1: {trajectory: 0.1, goal: 0.1}
+        id_2: {trajectory: 0.1, goal: 0.1}
+        id_3: {trajectory: 0.1, goal: 0.1}
+
+    stop_trajectory_duration: 0.5
+    state_publish_rate:  25
+    action_monitor_rate: 10
+
+right_arm:
+    type: position_controllers/JointTrajectoryController
+    joints:
+        - arm_upper_right_joint
+        - arm_lower_right_joint
+        - hand_right_joint
+
+    constraints:
+        goal_time: 0.6
+        stopped_velocity_tolerance: 0.05
+        id_1: {trajectory: 0.1, goal: 0.1}
+        id_2: {trajectory: 0.1, goal: 0.1}
+        id_3: {trajectory: 0.1, goal: 0.1}
+
+    stop_trajectory_duration: 0.5
+    state_publish_rate:  25
+    action_monitor_rate: 10
