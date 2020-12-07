@@ -48,7 +48,7 @@
             <inertial>
               <mass value="0.2"/>
               <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
-               <cylinder_inertia m="0.2" r="${r}" h="${l}" />
+               <xacro:cylinder_inertia m="0.2" r="${r}" h="${l}" />
             </inertial>
             <collision name="link_right_wheel_collision">
               <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>

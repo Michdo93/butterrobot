@@ -25,7 +25,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${headMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${headMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -65,7 +65,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${headMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${headMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -104,7 +104,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${armMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${armMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -144,7 +144,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${armMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${armMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -184,7 +184,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${armMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${armMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -225,7 +225,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${armMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${armMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -266,7 +266,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${handMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${handMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
@@ -307,7 +307,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${handMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${handMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"

@@ -15,11 +15,11 @@
 	<xacro:include filename="$(find butter_robot_description)/urdf/sensors.xacro" />
 	
 
-    <base/>
+    <xacro:base/>
 
-	<body/>
+	<xacro:body/>
 
-	<camera/>
+	<xacro:camera/>
 
 
 </robot>

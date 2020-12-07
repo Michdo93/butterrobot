@@ -25,7 +25,7 @@
 			<origin xyz="${chassis_inertia_X*scale_XYZ} ${chassis_inertia_Y*scale_XYZ} ${chassis_inertia_Z*scale_XYZ}"
 					rpy="0 0 0"/>
 			<mass value="${handMass}"/>
-			<box_inertia
+			<xacro:box_inertia
 				m="${handMass}"
 				x="${chassisWidth*scale_XYZ}"
 				y="${chassisLength*scale_XYZ}"
