@@ -12,7 +12,7 @@ lower_head_controller:
     constraints:
         goal_time: 0.6
         stopped_velocity_tolerance: 0.05
-        lower_head_joint: {trajectory: 0.1, goal: 0.1}
+        lower_head_joint: {trajectory: 0.7, goal: 0.7}
 
     stop_trajectory_duration: 0.5
     state_publish_rate:  25
@@ -28,9 +28,9 @@ left_arm_controller:
     constraints:
         goal_time: 0.6
         stopped_velocity_tolerance: 0.05
-        arm_upper_left_joint: {trajectory: 0.1, goal: 0.1}
-        arm_lower_left_joint: {trajectory: 0.1, goal: 0.1}
-        hand_left_joint: {trajectory: 0.1, goal: 0.1}
+        arm_upper_left_joint: {trajectory: 0.7, goal: 0.7}
+        arm_lower_left_joint: {trajectory: 0.7, goal: 0.7}
+        hand_left_joint: {trajectory: 0.7, goal: 0.7}
 
     stop_trajectory_duration: 0.5
     state_publish_rate:  25
@@ -46,9 +46,9 @@ right_arm_controller:
     constraints:
         goal_time: 0.6
         stopped_velocity_tolerance: 0.05
-        arm_upper_right_joint: {trajectory: 0.1, goal: 0.1}
-        arm_lower_right_joint: {trajectory: 0.1, goal: 0.1}
-        hand_right_joint: {trajectory: 0.1, goal: 0.1}
+        arm_upper_right_joint: {trajectory: 0.7, goal: 0.7}
+        arm_lower_right_joint: {trajectory: 0.7, goal: 0.7}
+        hand_right_joint: {trajectory: 0.7, goal: 0.7}
 
     stop_trajectory_duration: 0.5
     state_publish_rate:  25
