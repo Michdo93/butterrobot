@@ -4,7 +4,7 @@ joint_state_controller:
     publish_rate: 50
   
 # Arm Position Controllers ---------------------------------------
-lower_head:
+lower_head_controller:
     type: position_controllers/JointTrajectoryController
     joints:
         - lower_head_joint
@@ -12,13 +12,13 @@ lower_head:
     constraints:
         goal_time: 0.6
         stopped_velocity_tolerance: 0.05
-        id_1: {trajectory: 0.1, goal: 0.1}
+        lower_head_joint: {trajectory: 0.1, goal: 0.1}
 
     stop_trajectory_duration: 0.5
     state_publish_rate:  25
     action_monitor_rate: 10
 
-left_arm:
+left_arm_controller:
     type: position_controllers/JointTrajectoryController
     joints:
         - arm_upper_left_joint
@@ -28,15 +28,15 @@ left_arm:
     constraints:
         goal_time: 0.6
         stopped_velocity_tolerance: 0.05
-        id_1: {trajectory: 0.1, goal: 0.1}
-        id_2: {trajectory: 0.1, goal: 0.1}
-        id_3: {trajectory: 0.1, goal: 0.1}
+        arm_upper_left_joint: {trajectory: 0.1, goal: 0.1}
+        arm_lower_left_joint: {trajectory: 0.1, goal: 0.1}
+        hand_left_joint: {trajectory: 0.1, goal: 0.1}
 
     stop_trajectory_duration: 0.5
     state_publish_rate:  25
     action_monitor_rate: 10
 
-right_arm:
+right_arm_controller:
     type: position_controllers/JointTrajectoryController
     joints:
         - arm_upper_right_joint
@@ -46,9 +46,9 @@ right_arm:
     constraints:
         goal_time: 0.6
         stopped_velocity_tolerance: 0.05
-        id_1: {trajectory: 0.1, goal: 0.1}
-        id_2: {trajectory: 0.1, goal: 0.1}
-        id_3: {trajectory: 0.1, goal: 0.1}
+        arm_upper_right_joint: {trajectory: 0.1, goal: 0.1}
+        arm_lower_right_joint: {trajectory: 0.1, goal: 0.1}
+        hand_right_joint: {trajectory: 0.1, goal: 0.1}
 
     stop_trajectory_duration: 0.5
     state_publish_rate:  25

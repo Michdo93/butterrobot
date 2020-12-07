@@ -1,0 +1,13 @@
+controller_list:
+  - name: left_arm_controller
+    action_ns: "follow_joint_trajectory"
+    type: FollowJointTrajectory
+    joints: [arm_upper_left_joint, arm_lower_left_joint, hand_left_joint]
+  - name: right_arm_controller
+    action_ns: "follow_joint_trajectory"
+    type: FollowJointTrajectory
+    joints: [arm_upper_right_joint, arm_lower_right_joint, hand_right_joint]
+  - name: lower_head_controller
+    action_ns: "follow_joint_trajectory"
+    type: FollowJointTrajectory
+    joints: [lower_head_joint]

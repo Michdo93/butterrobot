@@ -1,0 +1,1 @@
+controller_joint_names: [arm_upper_left_joint, arm_lower_left_joint, hand_left_joint, arm_upper_right_joint, arm_lower_right_joint, hand_right_joint, lower_head_joint]
