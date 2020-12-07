@@ -48,7 +48,7 @@
         <commandTopic>cmd_vel</commandTopic>
         <odometryTopic>odom</odometryTopic>
         <odometryFrame>odom</odometryFrame>
-        <robotBaseFrame>link_chassis</robotBaseFrame>
+        <robotBaseFrame>base_link</robotBaseFrame>
         </plugin>
     </gazebo>
 
