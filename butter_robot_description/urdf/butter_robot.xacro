@@ -3,6 +3,8 @@
 
     <!-- Inertia matrices -->
 	<xacro:include filename="$(find butter_robot_description)/urdf/macros.xacro" />
+	<!-- Tansmissions for joints -->
+	<xacro:include filename="$(find butter_robot_description)/urdf/transmissions.xacro" />
 	<!-- Robot constants and properties -->
 	<xacro:include filename="$(find butter_robot_description)/urdf/butter_robot_properties.xacro" />
 	<!-- Gazebo elements-->

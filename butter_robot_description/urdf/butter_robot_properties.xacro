@@ -7,6 +7,13 @@
 	<!-- Scaling -->
 	<xacro:property name="scale_XYZ" value="0.01"/>
 
+
+	<!-- Join Properties-->
+	<xacro:property name="JointsFriction" value="0.001"/>
+	<xacro:property name="JointsDamping" value="1.0"/>
+
+
+
 	<!-- Chassis properties -->
 	<xacro:property name="chassisMass" value="0.5"/>
 
@@ -30,32 +37,49 @@
 
 
 	<!-- lower head position-->
+	<xacro:property name="lowerMass" value="0.01"/>
 	<xacro:property name="lower_X" value="0"/>
 	<xacro:property name="lower_Y" value="0"/>
 	<xacro:property name="lower_Z" value="47.4012"/>
+	<xacro:property name="lower_X_Size" value="28.776"/>
+	<xacro:property name="lower_Y_Size" value="31.716"/>
+	<xacro:property name="lower_Z_Size" value="63.421"/>
 
 	<!-- head position-->
-	<xacro:property name="headMass" value="0.0001"/>
+	<xacro:property name="headMass" value="0.02"/>
 	<xacro:property name="head_X" value="0"/>
 	<xacro:property name="head_Y" value="0"/>
 	<xacro:property name="head_Z" value="56.474"/>
+	<xacro:property name="head_X_Size" value="62.3276"/>
+	<xacro:property name="head_Y_Size" value="59.889"/>
+	<xacro:property name="head_Z_Size" value="64.021"/>
 
 	<!-- arm position-->
-	<xacro:property name="armMass" value="0.001"/>
+	<xacro:property name="arm_upperMass" value="0.005"/>
 	<xacro:property name="arm_upper_X" value="-4.04124"/>
 	<xacro:property name="arm_upper_Y" value="38.7351"/>
 	<xacro:property name="arm_upper_Z" value="27.3415"/>	
 	<xacro:property name="arm_upper_limit" value="3.0"/>
+	<xacro:property name="arm_upper_X_Size" value="10.1737"/>
+	<xacro:property name="arm_upper_Y_Size" value="8.915"/>
+	<xacro:property name="arm_upper_Z_Size" value="50.1983"/>
 
+	<xacro:property name="arm_lowerMass" value="0.005"/>
 	<xacro:property name="arm_lower_X" value="0.0"/>
 	<xacro:property name="arm_lower_Y" value="8.9473"/>
 	<xacro:property name="arm_lower_Z" value="-40.6274"/>
 	<xacro:property name="arm_lower_limit" value="1.52"/>
+	<xacro:property name="arm_lower_X_Size" value="10.0003"/>
+	<xacro:property name="arm_lower_Y_Size" value="8.919"/>
+	<xacro:property name="arm_lower_Z_Size" value="45.2117"/>
 
 	<xacro:property name="handMass" value="0.001"/>
 	<xacro:property name="hand_X" value="0.0"/>
 	<xacro:property name="hand_Y" value="-3.32279"/>
 	<xacro:property name="hand_Z" value="-37.2571"/>
+	<xacro:property name="hand_X_Size" value="17.24"/>
+	<xacro:property name="hand_Y_Size" value="22.94"/>
+	<xacro:property name="hand_Z_Size" value="13.068"/>
 
 	<!-- Camera-->
 	<xacro:property name="cameraMass" value="0.001"/>
