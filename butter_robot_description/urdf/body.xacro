@@ -112,11 +112,12 @@
 	</link>
 
     <joint name="arm_upper_left_joint" type="continuous">
-		<origin rpy="0 0 3.1416" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ} ${arm_upper_Z*scale_XYZ}"/>
+		<origin rpy="0 3.1416 3.1416" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ} ${arm_upper_Z*scale_XYZ}"/>
 		<parent link="head"/>
 		<child link="arm_upper_left"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-		<dynamics friction="${JointsFriction}"/>		
+		<dynamics damping="${JointsDamping}"/>	
+		<limit effort="0.1" velocity="0.5"/>	
 	</joint>
 
     <link name='arm_upper_right'>
@@ -151,11 +152,12 @@
 	</link>
 
     <joint name="arm_upper_right_joint" type="continuous">
-		<origin rpy="0 0 0" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ*-1} ${arm_upper_Z*scale_XYZ}"/>
+		<origin rpy="0 3.1416 0" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ*-1} ${arm_upper_Z*scale_XYZ}"/>
 		<parent link="head"/>
 		<child link="arm_upper_right"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <dynamics friction="${JointsFriction}"/>	
+        <dynamics damping="${JointsDamping}"/>
+		<limit effort="0.1" velocity="0.5"/>	
 	</joint>
 
     <link name='arm_lower_right'>
@@ -193,7 +195,8 @@
 		<parent link="arm_upper_right"/>
 		<child link="arm_lower_right"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <dynamics friction="${JointsFriction}"/>
+        <dynamics damping="${JointsDamping}"/>
+		<limit effort="0.1" velocity="0.5"/>
 	</joint>
 
 
@@ -232,7 +235,8 @@
 		<parent link="arm_upper_left"/>
 		<child link="arm_lower_left"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <dynamics friction="${JointsFriction}"/>	
+        <dynamics damping="${JointsDamping}"/>
+		<limit effort="0.1" velocity="0.5"/>
 	</joint>
 
 
@@ -271,7 +275,7 @@
 		<parent link="arm_lower_left"/>
 		<child link="hand_left"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <dynamics friction="${JointsFriction}"/>
+        <dynamics damping="${JointsDamping}"/>
         <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 
@@ -311,7 +315,7 @@
 		<parent link="arm_lower_right"/>
 		<child link="hand_right"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <dynamics friction="${JointsFriction}"/>	
+        <dynamics damping="${JointsDamping}"/>	
         <limit lower="${-arm_lower_limit}" upper="${arm_lower_limit}" effort="1000.0" velocity="0.5"/>
 	</joint>
 

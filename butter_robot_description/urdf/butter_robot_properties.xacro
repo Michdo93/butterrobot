@@ -10,12 +10,12 @@
 
 	<!-- Join Properties-->
 	<xacro:property name="JointsFriction" value="0.001"/>
-	<xacro:property name="JointsDamping" value="1.0"/>
+	<xacro:property name="JointsDamping" value="0.01"/>
 
 
 
 	<!-- Chassis properties -->
-	<xacro:property name="chassisMass" value="0.5"/>
+	<xacro:property name="chassisMass" value="100.0"/>
 
 	<xacro:property name="chassis_inertia_X" value="0"/>
 	<xacro:property name="chassis_inertia_Y" value="0"/>

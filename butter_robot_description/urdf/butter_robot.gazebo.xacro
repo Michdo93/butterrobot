@@ -48,21 +48,6 @@
         </plugin>
     </gazebo>
 
-    <!-- <gazebo>
-        <plugin name="gazebo_ros_imu_controller" filename="libgazebo_ros_imu.so">
-        <robotNamespace>/butter_robot/</robotNamespace>
-        <topicName>imu</topicName>
-        <serviceName>imu/service</serviceName>
-        <bodyName>chassis</bodyName>
-        <gaussianNoise>0</gaussianNoise>
-        <rpyOffsets>0 0 0</rpyOffsets>
-        <updateRate>50.0</updateRate>
-        <alwaysOn>true</alwaysOn>
-        <gaussianNoise>0</gaussianNoise>
-        </plugin>
-    </gazebo> -->
-
-
 
     <gazebo reference="camera_link_frame">
         <sensor type="camera" name="cam">
