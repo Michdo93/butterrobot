@@ -39,7 +39,8 @@
 		<parent link="chassis"/>
 		<child link="lower_head"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
-        <dynamics damping="0.7"/>
+		<dynamics damping="${JointsDamping}"/>	
+		<limit effort="0.1" velocity="0.5"/>
 	</joint>
 
     <link name='head'>
@@ -112,7 +113,7 @@
 	</link>
 
     <joint name="arm_upper_left_joint" type="continuous">
-		<origin rpy="0 3.1416 3.1416" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ} ${arm_upper_Z*scale_XYZ}"/>
+		<origin rpy="0 0 3.1416" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ} ${arm_upper_Z*scale_XYZ}"/>
 		<parent link="head"/>
 		<child link="arm_upper_left"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
@@ -152,7 +153,7 @@
 	</link>
 
     <joint name="arm_upper_right_joint" type="continuous">
-		<origin rpy="0 3.1416 0" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ*-1} ${arm_upper_Z*scale_XYZ}"/>
+		<origin rpy="0 0 0" xyz="${arm_upper_X*scale_XYZ} ${arm_upper_Y*scale_XYZ*-1} ${arm_upper_Z*scale_XYZ}"/>
 		<parent link="head"/>
 		<child link="arm_upper_right"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
