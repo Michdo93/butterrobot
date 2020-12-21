@@ -89,6 +89,16 @@
 	<xacro:property name="camera_frame_Z" value="20.8157"/>
 	<xacro:property name="camera_YAW" value="1.4083"/>
 
+	<!-- Top Scan Sensor-->
+	<xacro:property name="top_scan_X" value="17.1392"/>
+	<xacro:property name="top_scan_Y" value="8.97071"/>
+	<xacro:property name="top_scan_Z" value="65.4954"/>
+	<xacro:property name="top_scan_Mass" value="0.001"/>
+	
+	<xacro:property name="top_scan_X_Size" value="0.001"/>
+	<xacro:property name="top_scan_Y_Size" value="0.001"/>
+	<xacro:property name="top_scan_Z_Size" value="0.001"/>
+	
 	
 
 </robot>

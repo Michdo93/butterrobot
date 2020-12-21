@@ -22,6 +22,8 @@
 	<xacro:body/>
 
 	<xacro:camera/>
+	<xacro:top_scan/>
+	
 
 
 </robot>
