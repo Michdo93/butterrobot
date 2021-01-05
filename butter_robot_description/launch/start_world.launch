@@ -7,7 +7,7 @@
 	<arg name="headless" default="false"/>
 	<arg name="debug" default="false"/>
 	<arg name="verbose" default="true" />
-    <arg name="world" default="$(find butter_robot_description)/worlds/kalman.world"/>
+    <arg name="world" default="$(find butter_robot_description)/worlds/simple_lights.world"/>
 
 
 	<include file="$(find gazebo_ros)/launch/empty_world.launch">

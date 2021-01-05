@@ -5,7 +5,7 @@
 	<xacro:property name="PI" value="3.1415926535897931"/>
 	
 	<!-- Scaling -->
-	<xacro:property name="scale_XYZ" value="0.01"/>
+	<xacro:property name="scale_XYZ" value="0.002"/>
 
 
 	<!-- Join Properties-->
