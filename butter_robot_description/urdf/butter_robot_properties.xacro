@@ -98,6 +98,12 @@
 	<xacro:property name="top_scan_X_Size" value="0.001"/>
 	<xacro:property name="top_scan_Y_Size" value="0.001"/>
 	<xacro:property name="top_scan_Z_Size" value="0.001"/>
+
+	<!-- Laser Size-->
+	<xacro:property name="laser_x" value="10.0"/>
+	<xacro:property name="laser_y" value="5.0"/>
+	<xacro:property name="laser_z" value="5.0"/>
+	<xacro:property name="chasis_laser_z" value="17.2526"/>
 	
 	
 
