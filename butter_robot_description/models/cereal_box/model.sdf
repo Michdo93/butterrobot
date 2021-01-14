@@ -6,7 +6,7 @@
         <collision name='collision'>
           <geometry>
             <mesh>
-              <uri>model://cereal_box/meshes/cereal_box.dae</uri>
+              <uri>model://cereal_box/meshes/cereal_box.stl</uri>
             </mesh> 
           </geometry>
           <max_contacts>10</max_contacts>
@@ -24,7 +24,7 @@
           <cast_shadows>0</cast_shadows>
           <geometry>
             <mesh>
-              <uri>model://cereal_box/meshes/cereal_box.dae</uri>
+              <uri>model://cereal_box/meshes/cereal_box.stl</uri>
             </mesh> 
           </geometry>         
         </visual>
