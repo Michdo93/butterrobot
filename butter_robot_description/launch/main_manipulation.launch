@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+	<include file="$(find butter_robot_description)/launch/start_world.launch">
+        <arg name="paused" value="true"/>
+    </include>
+	<include file="$(find butter_robot_description)/launch/put_robot_in_world.launch">
+        <arg name="x" value="-0.190079" />
+        <arg name="y" value="-0.560509" />
+        <arg name="z" value="1.005" />
+        <arg name="yaw" value="-1.4" />
+    </include>
+    <include file="$(find butter_robot_description)/launch/start_trajectory_controller.launch"/>    
+    <include file="$(find butter_robot_description)/launch/start_rviz.launch"/>
+    <include file="$(find butter_robot_description)/launch/start_trajectory_controller_gui.launch"/>
+    <include file="$(find butter_robot_manipulation)/launch/start_perception_dbg.launch"/>
+
+    
+</launch>

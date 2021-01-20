@@ -15,14 +15,19 @@
 	<!-- Sensors -->
 	
 	<xacro:include filename="$(find butter_robot_description)/urdf/sensors.xacro" />
+	<xacro:include filename="$(find butter_robot_description)/urdf/obec_astra.xacro" />
 	
 
     <xacro:base/>
 
 	<xacro:body/>
 
-	<xacro:camera/>
+	<!--<xacro:camera/>-->
 	<xacro:top_scan/>
+	<!-- RGBD sensor -->
+    <xacro:sensor_orbbec_astra prefix="head_camera" parent="head">
+        <origin xyz="${camera_X*scale_XYZ} ${3.2*camera_Y*scale_XYZ} ${camera_Z*scale_XYZ}" rpy="0 0 0"/>
+    </xacro:sensor_orbbec_astra> 
 	
 
 

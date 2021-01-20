@@ -4,8 +4,6 @@ Panels:
     Name: Displays
     Property Tree Widget:
       Expanded:
-        - /Global Options1
-        - /TF1
         - /TF1/Frames1
       Splitter Ratio: 0.5
     Tree Height: 289
@@ -87,15 +85,6 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        camera_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        camera_link_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
         caster_wheel:
           Alpha: 1
           Show Axes: false
@@ -121,6 +110,27 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        head_camera_depth_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_camera_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_camera_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        head_camera_rgb_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_camera_rgb_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         laser_frame_link:
           Alpha: 1
           Show Axes: false
@@ -181,7 +191,7 @@ Visualization Manager:
       Visual Enabled: true
     - Class: rviz/Image
       Enabled: true
-      Image Topic: /cv_camera/image_raw
+      Image Topic: /head_camera/rgb/image_raw
       Max Value: 1
       Median window: 5
       Min Value: 0
@@ -193,63 +203,17 @@ Visualization Manager:
       Value: true
     - Alpha: 1
       Class: rviz/Axes
-      Enabled: true
+      Enabled: false
       Length: 1
       Name: ButterAxes
       Radius: 0.10000000149011612
       Reference Frame: butter
-      Value: true
+      Value: false
     - Class: rviz/TF
-      Enabled: true
+      Enabled: false
       Frame Timeout: 15
       Frames:
         All Enabled: false
-        arm_lower_left:
-          Value: false
-        arm_lower_right:
-          Value: false
-        arm_upper_left:
-          Value: false
-        arm_upper_right:
-          Value: false
-        base_link:
-          Value: false
-        camera_link:
-          Value: false
-        camera_link_frame:
-          Value: false
-        chassis:
-          Value: false
-        hand_left:
-          Value: false
-        hand_right:
-          Value: false
-        head:
-          Value: false
-        laser_frame_link:
-          Value: true
-        laser_sensor_link:
-          Value: true
-        lower_head:
-          Value: false
-        map:
-          Value: false
-        odom:
-          Value: false
-        person_standing:
-          Value: false
-        top_scan_frame:
-          Value: false
-        top_scan_link:
-          Value: false
-        track_left:
-          Value: false
-        track_right:
-          Value: false
-        v_wheels_left:
-          Value: false
-        v_wheels_right:
-          Value: false
       Marker Alpha: 1
       Marker Scale: 1
       Name: TF
@@ -257,38 +221,9 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
       Tree:
-        odom:
-          base_link:
-            chassis:
-              laser_sensor_link:
-                laser_frame_link:
-                  {}
-              lower_head:
-                head:
-                  arm_upper_left:
-                    arm_lower_left:
-                      hand_left:
-                        {}
-                  arm_upper_right:
-                    arm_lower_right:
-                      hand_right:
-                        {}
-                  camera_link:
-                    camera_link_frame:
-                      {}
-                  top_scan_link:
-                    top_scan_frame:
-                      {}
-              track_left:
-                {}
-              track_right:
-                {}
-              v_wheels_left:
-                {}
-              v_wheels_right:
-                {}
+        {}
       Update Interval: 0
-      Value: true
+      Value: false
     - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
@@ -301,7 +236,7 @@ Visualization Manager:
       Color: 255; 255; 255
       Color Transformer: Intensity
       Decay Time: 0
-      Enabled: true
+      Enabled: false
       Invert Rainbow: false
       Max Color: 255; 255; 255
       Max Intensity: 0
@@ -315,6 +250,96 @@ Visualization Manager:
       Size (m): 0.009999999776482582
       Style: Flat Squares
       Topic: /butterrobot/laser/scan
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: false
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: RGB8
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: PointCloud2
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic: /head_camera/depth/points
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/PointCloud2
+      Color: 115; 210; 22
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: Object
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic: /basic_grasping_perception/object_cloud
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/PointCloud2
+      Color: 239; 41; 41
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: Support
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic: /basic_grasping_perception/support_cloud
       Unreliable: false
       Use Fixed Frame: true
       Use rainbow: true
@@ -347,7 +372,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 3.16782546043396
+      Distance: 4.948494911193848
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -355,17 +380,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: -0.3606226146221161
-        Y: 0.37936830520629883
-        Z: 0.6182002425193787
+        X: -0.23303556442260742
+        Y: -1.8105944395065308
+        Z: 0.38074126839637756
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.7653980255126953
+      Pitch: 0.5303981900215149
       Target Frame: <Fixed Frame>
-      Yaw: 5.45860481262207
+      Yaw: 1.0535836219787598
     Saved: ~
 Window Geometry:
   Displays:

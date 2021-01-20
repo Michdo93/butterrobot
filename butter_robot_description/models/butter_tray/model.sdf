@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+    <model name='butter_tray'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://butter_tray/meshes/butter_tray.dae</uri>
+              <scale>0.002 0.002 0.002</scale>
+            </mesh> 
+          </geometry>
+          <max_contacts>20</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <mesh>
+              <uri>model://butter_tray/meshes/butter_tray.dae</uri>
+              <scale>0.002 0.002 0.002</scale>
+            </mesh> 
+          </geometry>         
+        </visual>
+        <self_collide>0</self_collide>
+        <kinematic>0</kinematic>
+        <gravity>1</gravity>
+      </link>
+      <pose>0 0 0 0 -0 0</pose>
+    </model>
+</sdf>

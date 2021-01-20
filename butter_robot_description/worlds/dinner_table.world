@@ -18,6 +18,12 @@
     <include>
       <uri>model://butter</uri>
       <name>butter</name>
+      <pose>-0.040880 -1.242062 1.5 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://butter_tray</uri>
+      <name>butter_tray</name>
       <pose>-0.040880 -1.242062 0.998403 0 0 0 0</pose>
     </include>
 

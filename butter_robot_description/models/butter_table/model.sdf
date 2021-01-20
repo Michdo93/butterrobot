@@ -17,7 +17,10 @@
             </contact>
             <bounce/>
             <friction>
-              <ode/>
+              <ode>
+                <mu>10.0</mu>
+                <mu2>10.0</mu2>
+              </ode>
             </friction>
           </surface>
         </collision>

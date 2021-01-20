@@ -27,7 +27,7 @@
 
 	<!-- Wheels-->
 	<xacro:property name="wheelRadius" value="12.0"/>
-	<xacro:property name="wheelLength" value="0.01"/>
+	<xacro:property name="wheelLength" value="1.0"/>
 
 	<!-- Track position-->
 	<xacro:property name="track_X" value="14.0649"/>
