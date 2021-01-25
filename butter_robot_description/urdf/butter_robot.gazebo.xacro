@@ -3,17 +3,13 @@
 
     <!-- Wheel Frictions-->
     <gazebo reference="caster_wheel">
-        <kp>1000.0</kp>
-        <kd>1000.0</kd>
-        <mu1>10.0</mu1>
-        <mu2>10.0</mu2>
+        <mu1>0.0001</mu1>
+        <mu2>0.0001</mu2>
     </gazebo>
 
     <gazebo reference="caster_wheel_back">
-        <kp>1000.0</kp>
-        <kd>1000.0</kd>
-        <mu1>10.0</mu1>
-        <mu2>10.0</mu2>
+        <mu1>0.0001</mu1>
+        <mu2>0.0001</mu2>
     </gazebo>
 
 
@@ -95,6 +91,22 @@
             <distortionT2>0.0</distortionT2>
         </plugin>
         </sensor>
+    </gazebo>
+
+
+    <!-- imu -->
+    <gazebo>
+        <plugin name="gazebo_ros_imu_controller" filename="libgazebo_ros_imu.so">
+        <robotNamespace></robotNamespace>
+        <topicName>imu/data</topicName>
+        <serviceName>imu/service</serviceName>
+        <bodyName>base_link</bodyName>
+        <gaussianNoise>0</gaussianNoise>
+        <rpyOffsets>0 0 0</rpyOffsets>
+        <updateRate>50.0</updateRate>
+        <alwaysOn>true</alwaysOn>
+        <gaussianNoise>0</gaussianNoise>
+        </plugin>
     </gazebo>
 
 

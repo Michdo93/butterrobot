@@ -28,6 +28,11 @@
 	<!-- Wheels-->
 	<xacro:property name="wheelRadius" value="12.0"/>
 	<xacro:property name="wheelLength" value="1.0"/>
+	<xacro:property name="dummy_length" value="0.001"/>
+	<xacro:property name="mu1_wheel" value="10.0"/>
+	<xacro:property name="mu2_wheel" value="10.0"/>
+	<xacro:property name="mu1_casterwheel" value="0.0001"/>
+	<xacro:property name="mu2_casterwheel" value="0.0001"/>
 
 	<!-- Track position-->
 	<xacro:property name="track_X" value="14.0649"/>

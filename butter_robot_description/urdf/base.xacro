@@ -3,6 +3,8 @@
 
   <xacro:macro name="base" params="">
 
+	<xacro:include filename="$(find butter_robot_description)/urdf/caster_wheels.xacro" />
+
     <!-- Used for fixing robot to Gazebo 'chassis' -->
 	<link name="base_link" />
 
@@ -162,7 +164,7 @@
       </joint>
 
 
-	  <link name="caster_wheel">
+	  <!-- <link name="caster_wheel">
 		<inertial>
 			<mass value="0.2"/>
 			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
@@ -208,7 +210,12 @@
         <axis rpy="0 0 0" xyz="0 1 0"/>
         <limit effort="10000" velocity="1000"/>
         <joint_properties damping="1.0" friction="1.0"/>
-      </joint>
+      </joint> -->
+
+
+	<xacro:caster_wheel parent="chassis" caster_wheel_name="front" origin_xyz="${1.0*chassisWidth*0.8*scale_XYZ} 0 0" radius="${wheelRadius*scale_XYZ}" legth="${dummy_length}"/>
+  	<xacro:caster_wheel parent="chassis" caster_wheel_name="back" origin_xyz="${-1.0*chassisWidth*0.5*scale_XYZ} 0 0" radius="${wheelRadius*scale_XYZ}" legth="${dummy_length}"/>
+  
 
 	<!-- Laser -->
 	<joint name="laser_sensor_joint" type="fixed">
