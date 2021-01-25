@@ -45,25 +45,7 @@
       <pose>-0.040880 -1.242062 0.951913 0 0 0 0</pose>
     </include>
 
-    <include>
-      <uri>model://biscuits_pack</uri>
-      <name>biscuits_pack</name>
-      <pose>0.277483 0.592540 1.026386 0 0 0 0</pose>
-    </include>
-
-    <include>
-      <uri>model://chinese_bowl_blue</uri>
-      <name>chinese_bowl_blue</name>
-      <pose>-0.439922 1.119806 0.985330 0 0 0 0</pose>
-    </include>
-
-
-    <include>
-      <uri>model://cup</uri>
-      <name>cup</name>
-      <pose>0.857616 -0.911323 0.945882 0 0 0 0</pose>
-    </include>
-
+    
     <include>
       <uri>model://cereal_box</uri>
       <name>cereal_box1</name>
