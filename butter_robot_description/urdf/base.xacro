@@ -186,6 +186,30 @@
         <joint_properties damping="1.0" friction="1.0"/>
       </joint>
 
+	<link name="caster_wheel_back">
+		<inertial>
+			<mass value="0.2"/>
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<xacro:sphere_inertia m="0.2" r="${wheelRadius*scale_XYZ}"/>
+		</inertial>
+		<collision name="link_right_wheel_collision">
+			<origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+			<geometry>
+			<sphere radius="${wheelRadius*scale_XYZ}"/>
+			</geometry>
+		</collision>
+	</link>
+
+
+	<joint name="caster_wheel_back_joint" type="continuous">
+        <origin rpy="0 0 0" xyz="${-1.0*chassisWidth*0.5*scale_XYZ} 0 0"/>
+        <child link="caster_wheel_back"/>
+        <parent link="chassis"/>
+        <axis rpy="0 0 0" xyz="0 1 0"/>
+        <limit effort="10000" velocity="1000"/>
+        <joint_properties damping="1.0" friction="1.0"/>
+      </joint>
+
 	<!-- Laser -->
 	<joint name="laser_sensor_joint" type="fixed">
 		<origin xyz="${chassisLength*0.5*scale_XYZ + laser_x*scale_XYZ} 0.0 ${chasis_laser_z*scale_XYZ + laser_z*scale_XYZ}" rpy="0 0 0"/>

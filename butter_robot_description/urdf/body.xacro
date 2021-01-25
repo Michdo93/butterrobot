@@ -40,7 +40,7 @@
 		<child link="lower_head"/>
         <axis rpy="0 0 0" xyz="0 1 0"/>
 		<dynamics damping="${JointsDamping}"/>	
-		<limit effort="0.1" velocity="0.5"/>
+		<limit effort="100.0" velocity="0.5"/>
 	</joint>
 
     <link name='head'>
