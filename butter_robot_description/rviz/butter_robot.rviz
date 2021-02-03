@@ -292,7 +292,7 @@ Visualization Manager:
       Color: 255; 255; 255
       Color Transformer: RGB8
       Decay Time: 0
-      Enabled: true
+      Enabled: false
       Invert Rainbow: false
       Max Color: 255; 255; 255
       Max Intensity: 4096
@@ -309,7 +309,7 @@ Visualization Manager:
       Unreliable: false
       Use Fixed Frame: true
       Use rainbow: true
-      Value: true
+      Value: false
     - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
@@ -440,6 +440,14 @@ Visualization Manager:
       Topic: /odometry/filtered
       Unreliable: false
       Value: true
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /marker_array_basic
+      Name: MarkerArray
+      Namespaces:
+        butterrobot: true
+      Queue Size: 100
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -468,7 +476,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 7.963747501373291
+      Distance: 11.48666000366211
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -476,17 +484,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: -0.5379408597946167
-        Y: -1.360934853553772
-        Z: 0.009148772805929184
+        X: -0.5318240523338318
+        Y: 1.20737624168396
+        Z: 0.23298677802085876
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.13039767742156982
+      Pitch: 0.7953973412513733
       Target Frame: <Fixed Frame>
-      Yaw: 0.9735860824584961
+      Yaw: 6.1917724609375
     Saved: ~
 Window Geometry:
   Displays:
